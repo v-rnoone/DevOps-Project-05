@@ -35,3 +35,4 @@ stages:
         npm run build
       displayName: Build Application
       continueOnError: true
+      
