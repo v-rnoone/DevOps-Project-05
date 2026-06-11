@@ -10,18 +10,15 @@ describe("Auth APIs", () => {
   };
 
   it("should register a user", async () => {
-
     const response = await request(app)
       .post("/api/auth/register")
       .send(testUser);
 
-    expect(response.status).toBe(200);
+    expect(response.status).toBe(201);
     expect(response.body.email).toBe(testUser.email);
-
   });
 
   it("should login a user", async () => {
-
     const response = await request(app)
       .post("/api/auth/login")
       .send({
@@ -31,7 +28,6 @@ describe("Auth APIs", () => {
 
     expect(response.status).toBe(200);
     expect(response.body.token).toBeDefined();
-
   });
 
 });
