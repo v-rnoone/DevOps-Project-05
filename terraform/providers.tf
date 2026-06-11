@@ -7,3 +7,9 @@ terraform {
   
   }
 }
+
+provider "azurerm" {
+  features {
+    
+  }
+}
