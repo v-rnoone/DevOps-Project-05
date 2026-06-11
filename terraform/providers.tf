@@ -5,9 +5,8 @@ terraform {
       version = "~> 4.0"
     }
   }
-}
-
-# Real Azure
-provider "azurerm" {
-  features        {}
+  backend "azurerm" {
+    name = "netflix-backendState"
+    storage_account_name = ""
+  }
 }
