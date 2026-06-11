@@ -53,3 +53,13 @@ stages:
             tags: |
               $(Build.BuildId)
               latest
+
+        - task: Docker@2
+          inputs:
+            containerRegistry: 'netflixacr1345'
+            repository: 'netflix-frontend'
+            command: 'buildAndPush'
+            Dockerfile: '**frontend/dockerfile'
+            tags: |
+              $(Build.BuildId)
+              latest
