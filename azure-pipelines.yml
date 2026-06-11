@@ -48,7 +48,7 @@ stages:
             containerRegistry: 'netflixacr1345'
             repository: 'netflix-backend'
             command: 'buildAndPush'
-            Dockerfile: 'backend/Dockerfile'
+            Dockerfile: 'backend/dockerfile'
             buildContext: 'backend'
             tags: |
               $(Build.BuildId)
