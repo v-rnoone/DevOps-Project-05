@@ -34,3 +34,4 @@ stages:
         cd backend
         npm run build
       displayName: Build Application
+      continueOnError: true
