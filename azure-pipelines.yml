@@ -35,4 +35,20 @@ stages:
         npm run build
       displayName: Build Application
       continueOnError: true
-      
+
+
+- stage: DockerBuild
+  displayName: DockerBuildImage
+  jobs:
+    - job: build
+      steps:
+        - task: Docker@2
+          inputs:
+            containerRegistry: 'netflixacr1345'
+            repository: 'netflix-backend'
+            command: 'buildAndPush'
+            Dockerfile: '**backend/Dockerfile'
+            tags: |
+              $(Build.BuildId)
+              latest
+        
