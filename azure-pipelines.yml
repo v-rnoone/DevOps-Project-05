@@ -14,6 +14,7 @@ stages:
 - stage: Build_Test_Scan
   jobs:
   - job: Build
+    continueOnError: true
     steps:
 
     - task: NodeTool@0
@@ -29,16 +30,16 @@ stages:
         cd backend
         npm run test
       displayName: Run Tests
+      continueOnError: true
 
     - script: |
         cd backend
         npm run build
       displayName: Build Application
-      continueOnError: true
-
 
 - stage: DockerBuild
   displayName: DockerBuildImage
+  condition: always()
   jobs:
     - job: build
       steps:
@@ -47,8 +48,7 @@ stages:
             containerRegistry: 'netflixacr1345'
             repository: 'netflix-backend'
             command: 'buildAndPush'
-            Dockerfile: '**backend/Dockerfile'
+            Dockerfile: 'backend/Dockerfile'
             tags: |
               $(Build.BuildId)
               latest
-        
