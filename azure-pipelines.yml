@@ -49,6 +49,7 @@ stages:
             repository: 'netflix-backend'
             command: 'buildAndPush'
             Dockerfile: 'backend/Dockerfile'
+            buildContext: 'backend'
             tags: |
               $(Build.BuildId)
               latest
