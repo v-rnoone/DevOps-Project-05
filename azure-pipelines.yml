@@ -37,37 +37,35 @@ stages:
         npm run build
       displayName: Build Application
 
-- stage: DockerBuild
-  displayName: DockerBuildImage
-  condition: always()
-  jobs:
-    - job: build
-      steps:
-        - task: Docker@2
-          inputs:
-            containerRegistry: 'netflixacr1345'
-            repository: 'netflix-backend'
-            command: 'buildAndPush'
-            Dockerfile: 'backend/dockerfile'
-            buildContext: 'backend'
-            tags: |
-              $(Build.BuildId)
-              latest
+# - stage: DockerBuild
+#   displayName: DockerBuildImage
+#   condition: always()
+#   jobs:
+#     - job: build
+#       steps:
+#         - task: Docker@2
+#           inputs:
+#             containerRegistry: 'netflixacr1345'
+#             repository: 'netflix-backend'
+#             command: 'buildAndPush'
+#             Dockerfile: 'backend/dockerfile'
+#             buildContext: 'backend'
+#             tags: |
+#               $(Build.BuildId)
+#               latest
 
-        - task: Docker@2
-          inputs:
-            containerRegistry: 'netflixacr1345'
-            repository: 'netflix-frontend'
-            command: 'buildAndPush'
-            Dockerfile: 'frontend/dockerfile'
-            tags: |
-              $(Build.BuildId)
-              latest
+#         - task: Docker@2
+#           inputs:
+#             containerRegistry: 'netflixacr1345'
+#             repository: 'netflix-frontend'
+#             command: 'buildAndPush'
+#             Dockerfile: 'frontend/dockerfile'
+#             tags: |
+#               $(Build.BuildId)
+#               latest
 
 - stage: terraformProvision
   displayName: terraform
-  dependsOn: DockerBuild
-  condition: succeeded()
 
   jobs:
     - job: terraformPlan
@@ -102,3 +100,31 @@ stages:
             ARM_CLIENT_SECRET: $(ARM_CLIENT_SECRET)
             ARM_SUBSCRIPTION_ID: $(ARM_SUBSCRIPTION_ID)
             ARM_TENANT_ID: $(ARM_TENANT_ID)
+
+- stage: DockerBuild
+  dependsOn: terraformProvision
+  condition: succeeded()
+  displayName: DockerBuildImage
+  jobs:
+    - job: build
+      steps:
+        - task: Docker@2
+          inputs:
+            containerRegistry: 'netflixacr1345'
+            repository: 'netflix-backend'
+            command: 'buildAndPush'
+            Dockerfile: 'backend/dockerfile'
+            buildContext: 'backend'
+            tags: |
+              $(Build.BuildId)
+              latest
+
+        - task: Docker@2
+          inputs:
+            containerRegistry: 'netflixacr1345'
+            repository: 'netflix-frontend'
+            command: 'buildAndPush'
+            Dockerfile: 'frontend/dockerfile'
+            tags: |
+              $(Build.BuildId)
+              latest
