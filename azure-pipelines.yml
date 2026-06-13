@@ -109,7 +109,7 @@ stages:
               echo "Listing AKS"
               az aks list --output table
 
-- stage: docker_build_push
+- stage: Docker_Build_Push
   displayName: Docker Build And Push
   dependsOn: verify_infrastructure
   condition: succeeded()
@@ -118,7 +118,34 @@ stages:
     - job: DockerPush
 
       steps:
-        - 
+        - task: AzureCLI@2
+          inputs:
+            azureSubscription: 'azure-rm-connection'
+            scriptType: 'bash'
+            scriptLocation: 'inlineScript'
+            inlineScript: 'az acr login --name netflixacr9797'
+        
+        - task: Docker@2
+          displayName: BuildBackendImage
+          inputs:
+            command: 'buildAndPush'
+            Dockerfile: 'backend/dockerfile'
+            buildContext: 'backend'
+            repository: 'netflixacr9797.azurecr.io/netflix-backend'
+            tags: |
+              $(Build.BuildId)
+              latest
+            
+        - task: Docker@2
+          displayName: BuildFrontendImage
+          inputs:
+            command: 'buildAndPush'
+            Dockerfile: 'frontend/dockerfile'
+            buildContext: 'frontend'
+            repository: 'netflixacr9797.azurecr.io/netflix-frontend'
+            tags: |
+              $(Build.BuildId)
+              latest
 
 
 
