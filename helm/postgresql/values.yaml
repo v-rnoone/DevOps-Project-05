@@ -1,0 +1,13 @@
+replicaCount: 1
+
+image:
+  repository: postgres
+  tag: "15"
+
+auth:
+  username: postgres
+  password: password
+  database: netflix
+
+service:
+  port: 5432

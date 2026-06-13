@@ -1,0 +1,13 @@
+replicaCount: 2
+
+image:
+  repository: netflixacr1345.azurecr.io/netflix-backend
+  tag: latest
+
+service:
+  type: ClusterIP
+  port: 5000
+
+env:
+  PORT: "5000"
+  DATABASE_URL: "postgresql://postgres:password@postgresql:5432/netflix"

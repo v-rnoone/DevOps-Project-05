@@ -1,0 +1,12 @@
+replicaCount: 2
+
+image:
+  repository: netflixacr1345.azurecr.io/netflix-frontend
+  tag: latest
+
+service:
+  type: LoadBalancer
+  port: 80
+
+env:
+  NEXT_PUBLIC_API_URL: "http://backend:5000"
