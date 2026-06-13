@@ -83,3 +83,42 @@ stages:
             ARM_SUBSCRIPTION_ID: $(ARM_SUBSCRIPTION_ID)
             ARM_TENANT_ID: $(ARM_TENANT_ID)
 
+- stage: verify_infrastructure
+  displayName: terraformVerify
+  dependsOn: Terraform_Provision
+  condition: succeeded()
+
+  jobs:
+    - job: verify
+      
+      steps:
+        - task: AzureCLI@3
+          displayName: verifyAzureResources
+          inputs:
+            connectionType: 'azureRM'
+            azureSubscription: 'azure-rm-connection'
+            scriptType: 'bash'
+            scriptLocation: 'inlineScript'
+            inlineScript: |
+              echo "Listing Resource Groups"
+              az group list --output table
+              
+              echo "Listing ACR"
+              az acr list --output table
+              
+              echo "Listing AKS"
+              az aks list --output table
+
+- stage: docker_build_push
+  displayName: Docker Build And Push
+  dependsOn: verify_infrastructure
+  condition: succeeded()
+
+  jobs:
+    - job: DockerPush
+
+      steps:
+        - 
+
+
+
