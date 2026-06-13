@@ -38,7 +38,7 @@ resource "azurerm_role_assignment" "acrPush" {
 }
 
 resource "azurerm_role_assignment" "acr_pull" {
-  principal_id         = module.aks.kubelet_identity
+  principal_id         = module.aks.kubelet_object_id
   role_definition_name = "AcrPull"
   scope                = module.acr.acr_id
 
