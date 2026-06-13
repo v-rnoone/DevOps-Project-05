@@ -1,5 +1,5 @@
 resource "azurerm_container_registry" "acr" {
-  name                = "${var.project}acr1345"
+  name                = "${var.project}acr9797"
   location            = var.location
   resource_group_name = var.rg_name
   sku                 = "Basic"
