@@ -146,6 +146,56 @@ stages:
             tags: |
               $(Build.BuildId)
               latest
+        
+
+- stage: DeployToAKS
+  displayName: AKSDeployment
+  dependsOn: Docker_Build_Push
+  condition: succeeded()
+
+  jobs:
+    - job: AKSDeployment
+      displayName: DeployTheApplication
+      steps:
+        - task: AzureCLI@2
+          inputs:
+            azureSubscription: 'azure-rm-connection'
+            scriptType: 'bash'
+            scriptLocation: 'inlineScript'
+            inlineScript: 'az aks get-credentials --resource-group netflix-rg --name netflix-aks --overwrite-existing'
+
+        - task: HelmInstaller@1
+          inputs:
+            helmVersionToInstall: 'latest'
+
+        - script: |
+            kubectl create namespace netflix --dry-run=client -o yaml | kubectl apply -f -
+          displayName: Create Namespace
+
+        - script: |
+            helm upgrade --install postgresql ./helm/postgresql \
+              --namespace netflix
+          displayName: Deploy PostgreSQL
+
+        - script: |
+            helm upgrade --install backend ./helm/backend \
+              --namespace netflix
+          displayName: Deploy Backend
+
+        - script: |
+            helm upgrade --install frontend ./helm/frontend \
+              --namespace netflix
+          displayName: Deploy Frontend
+
+        - script: |
+            kubectl get all -n netflix
+          displayName: Verify Deployment
+
+        
+
+
+
+
 
 
 
