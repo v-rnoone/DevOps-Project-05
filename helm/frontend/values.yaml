@@ -1,7 +1,7 @@
 replicaCount: 2
 
 image:
-  repository: netflixacr1345.azurecr.io/netflix-frontend
+  repository: netflixacr9797.azurecr.io/netflix-frontend
   tag: latest
 
 service:
