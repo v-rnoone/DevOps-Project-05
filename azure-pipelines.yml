@@ -8,6 +8,8 @@ pool:
 
 variables:
 - group: netflix-dev
+- name: RunTerraform
+  value: 'false'
 
 stages:
 
@@ -47,6 +49,7 @@ stages:
 - stage: Terraform_Provision
   displayName: Terraform Provision
   dependsOn: Build_Test_Scan
+  condition: eq(variables.RunTerraform, 'true')
 
   jobs:
     - job: Terraform
@@ -76,7 +79,6 @@ stages:
 
         - script: terraform apply -auto-approve
           displayName: Terraform Apply
-          condition: and(succeeded(), eq(variables['RunTerraform'], 'true'))
           workingDirectory: '$(System.DefaultWorkingDirectory)/terraform'
           env:
             ARM_CLIENT_ID: $(ARM_CLIENT_ID)
@@ -87,7 +89,7 @@ stages:
 - stage: verify_infrastructure
   displayName: terraformVerify
   dependsOn: Terraform_Provision
-  condition: succeeded()
+  condition: succeededOrFailed()
 
   jobs:
     - job: verify
